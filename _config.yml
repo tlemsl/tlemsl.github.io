@@ -13,7 +13,7 @@ profile:
   role: "Integrated M.S./Ph.D. Student, Convergence IT Engineering"
   affiliation: "CoCEL, POSTECH"
   affiliation_url: "https://cocel.postech.ac.kr/"
-  photo: ""                                    # e.g. /assets/img/profile.jpg
+  photo: /assets/img/profile.jpg
   bio: >
     I am an integrated M.S./Ph.D. student at POSTECH working on control and
     learning for mobile robots, with a focus on model predictive control and
@@ -42,7 +42,7 @@ links:
     url: "https://www.linkedin.com/in/minjong-kim-b121a7212/"
   - name: YouTube
     icon: youtube
-    url: ""
+    url: "https://www.youtube.com/@%EA%B9%80%EB%AF%BC%EC%A2%85-e7f"
   - name: CV
     icon: file
     url: ""                                    # e.g. /assets/cv.pdf
@@ -52,3 +52,15 @@ markdown: kramdown
 exclude:
   - README.md
   - vendor/
+
+# One page per project, generated from _projects/*.md
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      type: projects
+    values:
+      layout: project

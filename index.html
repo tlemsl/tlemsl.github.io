@@ -46,58 +46,95 @@ layout: default
 </section>
 {%- endif %}
 
-<section class="section container" id="robots">
+{%- assign projects = site.projects | sort: "order" -%}
+{%- assign featured = projects | where: "featured", true -%}
+{%- assign others = projects | where_exp: "p", "p.featured != true" -%}
+<section class="section container" id="projects">
   {%- assign n = n | plus: 1 %}
-  <h2 class="section-title"><span class="idx">0{{ n }}</span>Robots</h2>
-  <p class="section-lead">Robots I have designed and built.</p>
-  <div class="robot-grid">
-    {%- for r in site.data.robots %}
-    <article class="robot-card">
-      <div class="robot-media">
-        {%- if r.image != "" -%}
-        <img src="{{ r.image | relative_url }}" alt="{{ r.name }}" loading="lazy">
-        {%- else -%}
-        <div class="placeholder"><span>{{ r.name }}</span></div>
-        {%- endif -%}
-      </div>
-      <div class="robot-body">
-        <div class="robot-head">
-          <h3>{{ r.name }}</h3>
-          {% if r.year %}<span class="year">{{ r.year }}</span>{% endif %}
-        </div>
-        <p class="tagline">{{ r.tagline }}</p>
-        <p class="desc">{{ r.description }}</p>
-        {%- if r.tags.size > 0 %}
-        <ul class="tags small">{% for t in r.tags %}<li>{{ t }}</li>{% endfor %}</ul>
-        {%- endif %}
-        {% include links.html links=r.links %}
-      </div>
-    </article>
-    {%- endfor %}
-  </div>
-</section>
+  <h2 class="section-title"><span class="idx">0{{ n }}</span>Projects</h2>
+  <p class="section-lead">Robots I have built and research I have worked on.</p>
 
-<section class="section container" id="research">
-  {%- assign n = n | plus: 1 %}
-  <h2 class="section-title"><span class="idx">0{{ n }}</span>Research</h2>
-  <div class="research-list">
-    {%- for r in site.data.research %}
-    <article class="research-item{% if r.image != '' %} has-image{% endif %}">
-      {%- if r.image != "" %}
-      <img src="{{ r.image | relative_url }}" alt="{{ r.title }}" loading="lazy">
-      {%- endif %}
-      <div>
-        <div class="research-head">
-          <h3>{{ r.title }}</h3>
-          {% if r.period %}<span class="year">{{ r.period }}</span>{% endif %}
+  <div class="featured-list">
+    {%- for pr in featured %}
+    <article class="featured-card">
+      <a class="featured-media{% if pr.image_fit == "contain" %} contain{% endif %}" href="{{ pr.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        {%- if pr.image != "" -%}
+        <img src="{{ pr.image | relative_url }}" alt="{{ pr.title }}" loading="lazy">
+        {%- else -%}
+        <div class="placeholder"><span>{{ pr.title }}</span></div>
+        {%- endif -%}
+      </a>
+      <div class="featured-body">
+        <div class="featured-meta">
+          {% if pr.status %}<span class="status">{{ pr.status }}</span>{% endif %}
+          <span class="year">{{ pr.period }}{% if pr.org %} · {{ pr.org }}{% endif %}</span>
         </div>
-        <p>{{ r.summary }}</p>
-        {% include links.html links=r.links %}
+        <h3><a class="card-link" href="{{ pr.url | relative_url }}">{{ pr.title }}</a></h3>
+        <p class="desc">{{ pr.summary }}</p>
+        {%- if pr.highlights.size > 0 %}
+        <ul class="exp-points">{% for h in pr.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+        {%- endif %}
+        {%- if pr.tags.size > 0 %}
+        <ul class="tags small">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+        {%- endif %}
+        {% include links.html links=pr.links %}
+        <a class="more" href="{{ pr.url | relative_url }}">Read more →</a>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+
+  {%- assign cats = "" | split: "" -%}
+  {%- for pr in others -%}{%- assign cats = cats | concat: pr.categories -%}{%- endfor -%}
+  {%- assign cats = cats | uniq | sort %}
+  <div class="filter" role="group" aria-label="Filter projects">
+    <button class="filter-btn is-active" data-filter="all">All</button>
+    {%- for c in cats %}
+    <button class="filter-btn" data-filter="{{ c }}">{{ c }}</button>
+    {%- endfor %}
+  </div>
+
+  <div class="project-grid">
+    {%- for pr in others %}
+    <article class="project-card" data-cats="{{ pr.categories | join: ' ' }}">
+      <a class="project-media{% if pr.image_fit == "contain" %} contain{% endif %}" href="{{ pr.url | relative_url }}" tabindex="-1" aria-hidden="true">
+        {%- if pr.image != "" -%}
+        <img src="{{ pr.image | relative_url }}" alt="{{ pr.title }}" loading="lazy">
+        {%- else -%}
+        <div class="placeholder"><span>{{ pr.categories | first }}</span></div>
+        {%- endif -%}
+      </a>
+      <div class="project-body">
+        <div class="robot-head">
+          <h3><a class="card-link" href="{{ pr.url | relative_url }}">{{ pr.title }}</a></h3>
+          <span class="year">{{ pr.period }}</span>
+        </div>
+        {% if pr.org %}<p class="tagline">{{ pr.org }}</p>{% endif %}
+        <p class="desc">{{ pr.summary }}</p>
+        {%- if pr.tags.size > 0 %}
+        <ul class="tags small">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+        {%- endif %}
+        <a class="more" href="{{ pr.url | relative_url }}">Read more →</a>
       </div>
     </article>
     {%- endfor %}
   </div>
 </section>
+<script>
+  (function () {
+    var btns = document.querySelectorAll('.filter-btn');
+    var cards = document.querySelectorAll('.project-card');
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.dataset.filter;
+        btns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        cards.forEach(function (c) {
+          c.hidden = f !== 'all' && c.dataset.cats.split(' ').indexOf(f) < 0;
+        });
+      });
+    });
+  })();
+</script>
 
 {%- if site.data.experience.size > 0 %}
 <section class="section container" id="experience">

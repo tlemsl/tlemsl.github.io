@@ -9,13 +9,16 @@ Almost everything lives in data files; you rarely need to touch HTML.
 | What | File |
 | --- | --- |
 | Name, role, bio, photo, interests, contact links | `_config.yml` |
-| Robots (cards) | `_data/robots.yml` |
-| Research topics | `_data/research.yml` |
+| Projects (one page each: front matter = card data, body = page text) | `_projects/*.md` |
+| Experience / Education | `_data/experience.yml`, `_data/education.yml` |
 | Publications | `_data/publications.yml` |
 | News | `_data/news.yml` |
 
-Put images under `assets/img/` (e.g. `assets/img/robots/robot-a.jpg`) and reference them as
-`/assets/img/robots/robot-a.jpg`. Links with an empty `url` are hidden automatically.
+Projects are ordered by `order`, and `featured: true` shows a project as a large card.
+Each page can also list `videos` (YouTube ids) and a `gallery` of images.
+
+Put images under `assets/img/projects/` and reference them as `/assets/img/projects/...`.
+Links with an empty `url` are hidden automatically.
 
 ## Local preview
 

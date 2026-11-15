@@ -1,0 +1,71 @@
+---
+layout: default
+---
+{%- assign pr = page -%}
+<article class="project-page container">
+  <a class="back" href="{{ '/' | relative_url }}#projects">← All projects</a>
+
+  <header class="project-head">
+    <div class="featured-meta">
+      {% if pr.status %}<span class="status">{{ pr.status }}</span>{% endif %}
+      <span class="year">{{ pr.period }}{% if pr.org %} · {{ pr.org }}{% endif %}</span>
+    </div>
+    <h1>{{ pr.title }}</h1>
+    <p class="lead">{{ pr.summary }}</p>
+    {%- if pr.tags.size > 0 %}
+    <ul class="tags small">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    {%- endif %}
+    {% include links.html links=pr.links %}
+  </header>
+
+  {%- if pr.image != "" %}
+  <figure class="project-hero{% if pr.image_fit == 'contain' %} contain{% endif %}">
+    <img src="{{ pr.image | relative_url }}" alt="{{ pr.title }}">
+  </figure>
+  {%- endif %}
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {%- if pr.videos.size > 0 %}
+  <section class="project-block">
+    <h2>Videos</h2>
+    <div class="video-grid">
+      {%- for v in pr.videos %}
+      <figure>
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        <figcaption>{{ v.title }}</figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if pr.gallery.size > 0 %}
+  <section class="project-block">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      {%- for g in pr.gallery %}
+      <figure{% if g.fit == 'contain' %} class="contain"{% endif %}>
+        <a href="{{ g.src | relative_url }}" target="_blank" rel="noopener"><img src="{{ g.src | relative_url }}" alt="{{ g.caption }}" loading="lazy"></a>
+        {% if g.caption %}<figcaption>{{ g.caption }}</figcaption>{% endif %}
+      </figure>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- assign all = site.projects | sort: "order" -%}
+  {%- for p in all -%}
+    {%- if p.url == page.url -%}
+      {%- assign i = forloop.index0 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign prev_i = i | minus: 1 -%}
+  {%- assign next_i = i | plus: 1 %}
+  <nav class="pager">
+    {%- if prev_i >= 0 %}{% assign p = all[prev_i] %}<a href="{{ p.url | relative_url }}"><span>← Previous</span>{{ p.title }}</a>{% else %}<span></span>{% endif %}
+    {%- if next_i < all.size %}{% assign p = all[next_i] %}<a class="next" href="{{ p.url | relative_url }}"><span>Next →</span>{{ p.title }}</a>{% endif %}
+  </nav>
+</article>
