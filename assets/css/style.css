@@ -212,12 +212,15 @@ a.project-media, a.featured-media { display: block; }
 .prose ul li { position: relative; padding-left: 18px; }
 .prose ul li::before { content: ""; position: absolute; left: 3px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .prose code { font-family: var(--mono); font-size: 0.9em; padding: 1px 5px; border-radius: 5px; background: var(--placeholder); }
+.prose table { margin-top: 14px; border-collapse: collapse; font-size: 15px; }
+.prose th, .prose td { text-align: left; padding: 7px 16px 7px 0; border-bottom: 1px solid var(--line); }
 
 .project-block { margin-top: 40px; }
 .project-block h2 { margin-top: 0; }
 .video-grid { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
 .video { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
-.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video iframe, .video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video video { object-fit: contain; }
 .gallery { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
 .gallery figure, .video-grid figure { margin: 0; }
 .gallery a { display: block; position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--placeholder); }

@@ -34,7 +34,11 @@ layout: default
     <div class="video-grid">
       {%- for v in pr.videos %}
       <figure>
+        {%- if v.src %}
+        <div class="video"><video src="{{ v.src | relative_url }}"{% if v.poster %} poster="{{ v.poster | relative_url }}"{% endif %} controls muted loop playsinline preload="none"></video></div>
+        {%- else %}
         <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}" title="{{ v.title }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+        {%- endif %}
         <figcaption>{{ v.title }}</figcaption>
       </figure>
       {%- endfor %}
