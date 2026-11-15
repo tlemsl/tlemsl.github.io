@@ -1,0 +1,40 @@
+# Robots I built. Each entry becomes one card in the "Robots" section.
+#   image: path under /assets/img/robots/ (leave empty for a placeholder)
+#   links: any of {label, url}
+# TODO: replace these placeholders with your robots.
+
+- name: Robot Name A
+  year: 2024
+  tagline: One-line summary of what the robot does
+  description: >
+    Describe the robot: what problem it solves, the hardware (actuators, sensors,
+    compute), and what you were responsible for.
+  image: ""
+  tags: [Hardware, Control]
+  links:
+    - label: Video
+      url: ""
+    - label: Code
+      url: ""
+
+- name: Robot Name B
+  year: 2023
+  tagline: One-line summary of what the robot does
+  description: >
+    Describe the robot: what problem it solves, the hardware (actuators, sensors,
+    compute), and what you were responsible for.
+  image: ""
+  tags: [Mechanical Design, ROS]
+  links:
+    - label: Code
+      url: ""
+
+- name: Robot Name C
+  year: 2021
+  tagline: One-line summary of what the robot does
+  description: >
+    Describe the robot: what problem it solves, the hardware (actuators, sensors,
+    compute), and what you were responsible for.
+  image: ""
+  tags: [Embedded, Competition]
+  links: []

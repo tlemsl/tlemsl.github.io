@@ -1,0 +1,26 @@
+# Work experience, newest first. Delete all entries to hide the section.
+#   logo: optional path under /assets/img/logos/
+#   highlights: bullet points (optional)
+
+- company: ETRI
+  url: "https://www.etri.re.kr/"
+  role: Robotics Researcher
+  period: Jul 2024 – Aug 2024
+  location: Daegu, South Korea
+  logo: ""
+  highlights:
+    - Developed a mobile robot SLAM system using ORB-SLAM3 and FAST-LIO2.
+    - Designed a LiDAR-based global localization system using FAST-LIO2 for odometry and Quatro + MCL for global localization.
+    - Built a high-speed outdoor rover capable of reaching 60 km/h, using STM32-series microcontrollers.
+    - Implemented nonlinear model predictive control (MPC) and H∞ control for robot navigation.
+
+- company: Bear Robotics
+  url: "https://www.bearrobotics.ai/"
+  role: Robotics Engineer
+  period: Jan 2023 – Jul 2023
+  location: Seongdong-gu, Seoul, South Korea
+  logo: ""
+  highlights:
+    - Designed and built a camera calibration assistance device for factory QC, preventing misalignment between the calibration jig and the robot.
+    - Implemented a depth image filter that removed up to 30% of outliers and cut computation cost by 7%.
+    - Developed a global positioning system to validate localization performance and automate navigation QA.

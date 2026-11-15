@@ -1,83 +1,181 @@
 ---
 layout: default
 ---
+{%- assign p = site.profile -%}
+{%- assign live_links = site.links | where_exp: "l", "l.url != ''" -%}
+{%- assign n = 0 -%}
 
-<div class="home">
-
-<div class="site-header-container {% if site.cover %}has-cover{% endif %}" {% if site.cover %}style="background-image: url({{ site.cover | prepend: site.baseurl }});"{% endif %}>
-  <div class="scrim {% if site.cover %}has-cover{% endif %}">
-    <header class="site-header">
-      <h1 class="title">{{ site.title }}</h1>
-      {% if site.subtitle %}<p class="subtitle">{{ site.subtitle }}</p>{% endif %}
-    </header>
+<section class="hero container" id="about">
+  <div class="avatar">
+    {%- if p.photo != "" -%}
+    <img src="{{ p.photo | relative_url }}" alt="{{ p.name }}">
+    {%- else -%}
+    {%- assign parts = p.name | split: " " -%}
+    <span>{% for w in parts %}{{ w | slice: 0 }}{% endfor %}</span>
+    {%- endif -%}
   </div>
-</div>
+  <div class="hero-text">
+    <h1>{{ p.name }}{% if p.name_local %} <span class="name-local">{{ p.name_local }}</span>{% endif %}</h1>
+    <p class="role">
+      {{ p.role }}{% if p.affiliation != "" %} ·
+      {% if p.affiliation_url != "" %}<a href="{{ p.affiliation_url }}" target="_blank" rel="noopener">{{ p.affiliation }}</a>{% else %}{{ p.affiliation }}{% endif %}{% endif %}
+    </p>
+    <p class="bio">{{ p.bio }}</p>
+    {%- if p.interests.size > 0 %}
+    <ul class="tags">
+      {%- for i in p.interests %}<li>{{ i }}</li>{% endfor %}
+    </ul>
+    {%- endif %}
+    <ul class="social">
+      {%- for l in live_links %}
+      <li><a href="{{ l.url | relative_url }}" target="_blank" rel="noopener" aria-label="{{ l.name }}" title="{{ l.name }}">{% include icon.html name=l.icon %}<span>{{ l.name }}</span></a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
 
-<div class="wrapper">
-<ul class="post-list">
-  {% for post in paginator.posts %}
-  <li>
-    <h2>
-      <a class="post-link" href="{{ post.url | prepend: site.baseurl }}">{{ post.title }}</a>
-    </h2>
-    <section class="post-excerpt" itemprop="description">
-      <p>{{ post.content | strip_html | truncatewords: 50 }}</p>
-    </section>
-    <section class="post-meta">
-      <div class="post-date">{{ post.date | date: "%B %-d, %Y" }}</div>
-      <div class="post-categories">
-      {% if post.categories.size > 0 %}in {% for cat in post.categories %}
-        <a href="{{ site.baseurl }}/posts/#{{ cat }}">{{ cat | capitalize }}</a>{% if forloop.last == false %}, {% endif %}
-      {% endfor %}{% endif %}
+{%- if site.data.news.size > 0 %}
+<section class="section container" id="news">
+  {%- assign n = n | plus: 1 %}
+  <h2 class="section-title"><span class="idx">0{{ n }}</span>News</h2>
+  <ul class="news">
+    {%- for n in site.data.news limit: 6 %}
+    <li><time>{{ n.date }}</time><span>{{ n.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section class="section container" id="robots">
+  {%- assign n = n | plus: 1 %}
+  <h2 class="section-title"><span class="idx">0{{ n }}</span>Robots</h2>
+  <p class="section-lead">Robots I have designed and built.</p>
+  <div class="robot-grid">
+    {%- for r in site.data.robots %}
+    <article class="robot-card">
+      <div class="robot-media">
+        {%- if r.image != "" -%}
+        <img src="{{ r.image | relative_url }}" alt="{{ r.name }}" loading="lazy">
+        {%- else -%}
+        <div class="placeholder"><span>{{ r.name }}</span></div>
+        {%- endif -%}
       </div>
-    </section>
-  </li>
-  {% if forloop.last == false %}
-  <hr>
-  {% endif %}
-  {% endfor %}
-</ul>
+      <div class="robot-body">
+        <div class="robot-head">
+          <h3>{{ r.name }}</h3>
+          {% if r.year %}<span class="year">{{ r.year }}</span>{% endif %}
+        </div>
+        <p class="tagline">{{ r.tagline }}</p>
+        <p class="desc">{{ r.description }}</p>
+        {%- if r.tags.size > 0 %}
+        <ul class="tags small">{% for t in r.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+        {%- endif %}
+        {% include links.html links=r.links %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
 
-<nav class="pagination" role="navigation">
-	<p>
-    {% if paginator.previous_page %}
-			{% if paginator.page == 2 %}
-			<a class="newer-posts" href="{% if site.baseurl %}{{ site.baseurl }}{% endif %}/">
-        <span class="fa-stack fa-lg">
-          <i class="fa fa-square fa-stack-2x"></i>
-          <i class="fa fa-angle-double-left fa-stack-1x fa-inverse"></i>
-        </span>
-      </a>
-			{% else %}
-			<a class="newer-posts" href="{{ site.baseurl }}/page{{paginator.previous_page}}">
-				<span class="fa-stack fa-lg">
-					<i class="fa fa-square fa-stack-2x"></i>
-					<i class="fa fa-angle-double-left fa-stack-1x fa-inverse"></i>
-				</span>
-			</a>
-			{% endif %}
-		{% else %}
-		<span class="fa-stack fa-lg">
-      <i class="fa fa-square fa-stack-2x"></i>
-      <i class="fa fa-angle-double-left fa-stack-1x fa-inverse"></i>
-    </span>
-		{% endif %}
-		<span class="page-number">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
-		{% if paginator.next_page %}
-		<a class="newer-posts" href="{{ site.baseurl }}/page{{paginator.next_page}}">
-      <span class="fa-stack fa-lg">
-        <i class="fa fa-square fa-stack-2x"></i>
-        <i class="fa fa-angle-double-right fa-stack-1x fa-inverse"></i>
-      </span>
-    </a>
-		{% else %}
-		<span class="fa-stack fa-lg">
-      <i class="fa fa-square fa-stack-2x"></i>
-      <i class="fa fa-angle-double-right fa-stack-1x fa-inverse"></i>
-    </span>
-		{% endif %}
-	</p>
-</nav>
+<section class="section container" id="research">
+  {%- assign n = n | plus: 1 %}
+  <h2 class="section-title"><span class="idx">0{{ n }}</span>Research</h2>
+  <div class="research-list">
+    {%- for r in site.data.research %}
+    <article class="research-item{% if r.image != '' %} has-image{% endif %}">
+      {%- if r.image != "" %}
+      <img src="{{ r.image | relative_url }}" alt="{{ r.title }}" loading="lazy">
+      {%- endif %}
+      <div>
+        <div class="research-head">
+          <h3>{{ r.title }}</h3>
+          {% if r.period %}<span class="year">{{ r.period }}</span>{% endif %}
+        </div>
+        <p>{{ r.summary }}</p>
+        {% include links.html links=r.links %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
 
-</div>
-</div>
+{%- if site.data.experience.size > 0 %}
+<section class="section container" id="experience">
+  {%- assign n = n | plus: 1 %}
+  <h2 class="section-title"><span class="idx">0{{ n }}</span>Experience</h2>
+  <ol class="timeline">
+    {%- for e in site.data.experience %}
+    <li>
+      {%- if e.logo != "" %}
+      <img class="logo" src="{{ e.logo | relative_url }}" alt="{{ e.company }}">
+      {%- endif %}
+      <div>
+        <div class="research-head">
+          <h3>{% if e.url != "" %}<a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.company }}</a>{% else %}{{ e.company }}{% endif %}</h3>
+          <span class="year">{{ e.period }}</span>
+        </div>
+        <p class="exp-role">{{ e.role }}{% if e.location != "" %} · <span class="exp-loc">{{ e.location }}</span>{% endif %}</p>
+        {%- if e.highlights.size > 0 %}
+        <ul class="exp-points">
+          {%- for h in e.highlights %}<li>{{ h }}</li>{% endfor %}
+        </ul>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+{%- if site.data.education.size > 0 %}
+<section class="section container" id="education">
+  {%- assign n = n | plus: 1 %}
+  <h2 class="section-title"><span class="idx">0{{ n }}</span>Education</h2>
+  <ol class="timeline">
+    {%- for e in site.data.education %}
+    <li>
+      <div>
+        <div class="research-head">
+          <h3>{% if e.url != "" %}<a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.school }}</a>{% else %}{{ e.school }}{% endif %}</h3>
+          <span class="year">{{ e.period }}</span>
+        </div>
+        <p class="exp-role">{{ e.degree }}</p>
+        {%- if e.notes.size > 0 %}
+        <p class="exp-loc">{{ e.notes | join: " · " }}</p>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+{%- if site.data.publications.size > 0 %}
+<section class="section container" id="publications">
+  {%- assign n = n | plus: 1 %}
+  <h2 class="section-title"><span class="idx">0{{ n }}</span>Publications</h2>
+  {%- capture me %}<strong>{{ p.name }}</strong>{% endcapture %}
+  {%- capture me_local %}<strong>{{ p.name_local }}</strong>{% endcapture %}
+  <ol class="pubs">
+    {%- for pub in site.data.publications %}
+    <li>
+      <p class="pub-title">{{ pub.title }}</p>
+      <p class="pub-authors">{{ pub.authors | replace: p.name, me | replace: p.name_local, me_local }}</p>
+      <p class="pub-venue">{{ pub.venue }}</p>
+      {% include links.html links=pub.links %}
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}
+
+<section class="section container contact" id="contact">
+  {%- assign n = n | plus: 1 %}
+  <h2 class="section-title"><span class="idx">0{{ n }}</span>Contact</h2>
+  <p class="section-lead">Interested in my robots or research? Feel free to reach out.</p>
+  <ul class="social large">
+    {%- for l in live_links %}
+    <li><a href="{{ l.url | relative_url }}" target="_blank" rel="noopener">{% include icon.html name=l.icon %}<span>{{ l.name }}</span></a></li>
+    {%- endfor %}
+  </ul>
+</section>

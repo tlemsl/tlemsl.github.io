@@ -1,0 +1,41 @@
+# Publications, newest first. Your own name is highlighted automatically
+# when it matches `profile.name` or `profile.name_local` in _config.yml.
+
+- title: "Geometry Beyond Symmetry: On-Manifold Equivariant Graph Networks for Robot Dynamics"
+  authors: "Minjong Kim, Eunseon Choi, Jiho Ryoo, Soohee Han"
+  venue: "NeurIPS 2026 Workshop on World Models in Physical AI"
+  links:
+    - label: OpenReview
+      url: "https://openreview.net/forum?id=rUGxNEMmbr"
+    - label: Poster
+      url: "https://neurips.cc/virtual/2026/poster/175839"
+
+- title: "On-Manifold Equivariant Graph Neural Networks for Planar Robot Dynamics"
+  authors: "Minjong Kim, Jiho Ryoo, Eunseon Choi, Soohee Han"
+  venue: "NeurIPS 2026 Workshop on Symmetry and Geometry in Neural Representations (NeurReps)"
+  links:
+    - label: OpenReview
+      url: "https://openreview.net/forum?id=chmEx79pb4"
+    - label: Poster
+      url: "https://neurips.cc/virtual/2026/poster/157305"
+
+- title: "On-Manifold Prediction Error Compensation for Model Predictive Control: Application to Quadrotors"
+  authors: "Jinwoo Park, Minjong Kim, Jiho Ryoo, Seunghyeon Sim, Donghyeong Kim, Soohee Han"
+  venue: "IEEE Robotics and Automation Letters (RA-L), 2026"
+  links:
+    - label: Paper
+      url: "https://ieeexplore.ieee.org/abstract/document/11731449/"
+
+- title: "A SE(2)+ Morphological Equivariant Network for Mobile Robot Dynamics"
+  authors: "Minjong Kim, Jiho Ryoo, Soohee Han"
+  venue: "International Conference on Control, Automation and Systems (ICCAS), 2025"
+  links:
+    - label: Paper
+      url: "https://ieeexplore.ieee.org/abstract/document/11301277/"
+
+- title: "Hemisphere shell passive wheel을 이용한 육상 및 공중에서 동시 운용 가능한 쿼드로터 형상 설계 및 제작"
+  authors: "김민규, 김민종, 김상원, 김재승, 김현재, 이동우, 이호형, 방효충"
+  venue: "한국항공우주학회 추계학술발표회 (KSAS Fall Conference), 2022"
+  links:
+    - label: Paper
+      url: "https://www.dbpia.co.kr/pdf/pdfView.do?nodeId=NODE11181057"

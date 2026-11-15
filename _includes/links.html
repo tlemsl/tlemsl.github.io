@@ -1,0 +1,9 @@
+{%- comment -%} Renders a list of {label, url} links, skipping empty urls. {%- endcomment -%}
+{%- assign live = include.links | where_exp: "l", "l.url != ''" -%}
+{%- if live.size > 0 -%}
+<ul class="chip-links">
+  {%- for l in live -%}
+  <li><a href="{{ l.url | relative_url }}" target="_blank" rel="noopener">{{ l.label }}{% include icon.html name="arrow" %}</a></li>
+  {%- endfor -%}
+</ul>
+{%- endif -%}

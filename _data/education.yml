@@ -1,0 +1,15 @@
+# Education, newest first. Delete all entries to hide the section.
+
+- school: Pohang University of Science and Technology (POSTECH)
+  url: "https://www.postech.ac.kr/"
+  degree: Integrated M.S./Ph.D. Student in Convergence IT Engineering
+  period: 2024 – present
+  notes: []
+
+- school: Daegu Gyeongbuk Institute of Science and Technology (DGIST)
+  url: "https://www.dgist.ac.kr/"
+  degree: B.S., Double Major in Mechanical Engineering & Computer Science
+  period: 2020 – 2023
+  notes:
+    - "GPA 4.01 / 4.3"
+    - "Summa cum laude"
