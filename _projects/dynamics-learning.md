@@ -32,6 +32,12 @@ links:
 - label: ICCAS 2025
   url: https://ieeexplore.ieee.org/abstract/document/11301277/
 gallery:
+- src: /assets/img/projects/dynamics-learning/problem.jpg
+  caption: "Problem setup: from a history of poses, velocities and controls, the model predicts the future poses of the vehicle"
+  fit: contain
+- src: /assets/img/projects/dynamics-learning/equivariance.jpg
+  caption: "Equivariance of the update: a change of world frame g leaves the tangent-space vectors identical, so the prediction transforms with g"
+  fit: contain
 - src: /assets/img/projects/dynamics-learning/horizon-rmse.jpg
   caption: "Position RMSE over the prediction horizon on the 2D Ackermann-steering task: OM-EGNN vs. canonicalized sequence models (a) and graph baselines (b)"
   fit: contain
