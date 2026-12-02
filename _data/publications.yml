@@ -8,6 +8,8 @@
     - label: OpenReview
       url: "https://openreview.net/forum?id=rUGxNEMmbr"
     - label: Poster
+      url: /assets/posters/world-models-2026-om-egnn.pdf
+    - label: NeurIPS
       url: "https://neurips.cc/virtual/2026/poster/175839"
 
 - title: "On-Manifold Equivariant Graph Neural Networks for Planar Robot Dynamics"
@@ -17,6 +19,8 @@
     - label: OpenReview
       url: "https://openreview.net/forum?id=chmEx79pb4"
     - label: Poster
+      url: /assets/posters/neurreps-2026-om-egnn.pdf
+    - label: NeurIPS
       url: "https://neurips.cc/virtual/2026/poster/157305"
 
 - title: "On-Manifold Prediction Error Compensation for Model Predictive Control: Application to Quadrotors"

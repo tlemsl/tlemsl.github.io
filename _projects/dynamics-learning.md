@@ -23,8 +23,12 @@ tags:
 links:
 - label: NeurIPS WS (World Models)
   url: https://openreview.net/forum?id=rUGxNEMmbr
+- label: Poster (World Models)
+  url: /assets/posters/world-models-2026-om-egnn.pdf
 - label: NeurIPS WS (NeurReps)
   url: https://openreview.net/forum?id=chmEx79pb4
+- label: Poster (NeurReps)
+  url: /assets/posters/neurreps-2026-om-egnn.pdf
 - label: ICCAS 2025
   url: https://ieeexplore.ieee.org/abstract/document/11301277/
 gallery:
